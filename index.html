@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop Cat — A Living Pixel Cat for Your Windows PC</title>
+  <meta name="description" content="An interactive, transparent Windows desktop pet that walks, runs, jumps, chases your mouse cursor, sleeps on your taskbar, and never interrupts your work." />
+  <link rel="icon" type="image/png" href="assets/frames/idle/0.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="assets/frames/idle/0.png" alt="Desktop Cat" class="brand-icon" />
+        <span>Desktop Cat</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo">Live Demo</a>
+        <a href="#features">Features</a>
+        <a href="#download">Editions</a>
+        <a href="#how-to-use">How to Use</a>
+        <a href="#animations">Animations</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-ctas">
+        <a href="https://drive.google.com/uc?id=1l00dmCNhGsIaKkWfpTGKB8QCQFk-OUrh" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Desktop Pet</a>
+        <a href="https://drive.google.com/uc?id=1ULVJzWXfTpw5ceH7xp-FipG1WfYkzWjp" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Desktop Cat v2</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge">🐾 Single Portable Windows App • ~1.1 MB</div>
+          <h1>A real little pixel cat living inside your Windows PC.</h1>
+          <p class="hero-sub">
+            Always on top with a crystal-clear transparent background. It chases your cursor, naps on your taskbar, perches on windows, bats at yarn, and <strong>never interrupts your work</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="https://drive.google.com/uc?id=1ULVJzWXfTpw5ceH7xp-FipG1WfYkzWjp" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+              <span>Download Desktop Cat v2</span>
+              <small>Recommended • Pro Edition (.exe)</small>
+            </a>
+            <a href="https://drive.google.com/uc?id=1l00dmCNhGsIaKkWfpTGKB8QCQFk-OUrh" target="_blank" rel="noopener" class="btn btn-dark btn-lg">
+              <span>Download Desktop Pet</span>
+              <small>Classic Edition (.exe)</small>
+            </a>
+            <a href="#demo" class="btn btn-ghost btn-lg">Try Live Cat Demo ↓</a>
+          </div>
+          <ul class="hero-pills">
+            <li>✓ Zero Installation</li>
+            <li>✓ Windows 10 &amp; 11</li>
+            <li>✓ Click-Through Safe</li>
+            <li>✓ Saves Your Settings</li>
+          </ul>
+        </div>
+
+        <!-- INTERACTIVE LIVE DEMO STAGE -->
+        <div class="demo-wrapper" id="demo">
+          <div class="demo-window">
+            <div class="demo-titlebar">
+              <div class="dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="demo-title">Interactive Desktop Preview — Move your cursor &amp; click the cat!</div>
+              <div class="demo-hint-pill" id="demoStatePill">Mouse Track: ON</div>
+            </div>
+
+            <div class="demo-desktop" id="demoDesktop">
+              <div class="mock-app">
+                <div class="mock-app-bar">My Notes.txt</div>
+                <div class="mock-app-body">
+                  <p>Move your mouse inside this screen!</p>
+                  <p class="muted">• Click the cat to pet it ♥</p>
+                  <p class="muted">• Drag the cat anywhere</p>
+                  <p class="muted">• Try the buttons below ↓</p>
+                </div>
+              </div>
+
+              <canvas id="catCanvas" width="760" height="400"></canvas>
+
+              <div class="mock-taskbar">
+                <div class="tb-start">⊞</div>
+                <div class="tb-search">Search</div>
+                <div class="tb-apps">
+                  <span class="tb-dot active"></span>
+                  <span class="tb-dot"></span>
+                  <span class="tb-dot"></span>
+                </div>
+                <div class="tb-tray">
+                  <img src="assets/frames/idle/0.png" alt="Tray" class="tb-cat-icon" title="System Tray Icon" />
+                  <span>20:15</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-controls">
+              <div class="ctrl-group">
+                <button class="ctrl-btn active" id="btnMouseTrack" type="button">🖱️ Mouse Track: ON</button>
+                <button class="ctrl-btn" id="btnAutoMode" type="button">🌿 Auto Mode</button>
+                <button class="ctrl-btn" id="btnTreat" type="button">🐟 Feed Treat</button>
+                <button class="ctrl-btn" id="btnPlay" type="button">🧶 Play Yarn</button>
+                <button class="ctrl-btn" id="btnSleep" type="button">💤 Sleep</button>
+                <button class="ctrl-btn" id="btnStretch" type="button">🙆 Stretch</button>
+                <button class="ctrl-btn" id="btnJump" type="button">⬆️ Jump</button>
+              </div>
+              <div class="ctrl-group size-group">
+                <span class="size-label">Size:</span>
+                <button class="size-btn" data-scale="0.45" type="button">Tiny</button>
+                <button class="size-btn active" data-scale="0.60" type="button">Small</button>
+                <button class="size-btn" data-scale="0.80" type="button">Medium</button>
+                <button class="size-btn" data-scale="1.00" type="button">Normal</button>
+                <button class="size-btn" data-scale="1.30" type="button">Large</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built to feel alive, designed to stay out of your way</h2>
+          <p>Every detail is crafted so your desktop cat feels like a real companion without slowing down your PC or interrupting your workflow.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="f-icon">🪟</div>
+            <h3>True Transparent Overlay</h3>
+            <p>No window borders, no taskbar button. Clicks on empty transparent space pass straight through to your apps, and clicking the cat never steals keyboard focus.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🖱️</div>
+            <h3>Smart Mouse Chasing</h3>
+            <p>Starts with <strong>Mouse Track ON</strong>. The cat runs when your cursor is far, walks when close, and leaps in an arc to reach your pointer—toggleable anytime.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🌿</div>
+            <h3>Auto Mode (Roam &amp; Play)</h3>
+            <p>Switch to <strong>Auto Mode</strong> and the cat lives its own life—exploring your screen, sprinting, jumping, batting at its red yarn ball, and stretching.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">💤</div>
+            <h3>Deep Sleep on Taskbar</h3>
+            <p>Tell it to <strong>Sleep on Taskbar</strong> and it trots down to curl up right on top of your Windows taskbar—staying asleep until you wake it up.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🐟</div>
+            <h3>Feed Treats &amp; Petting</h3>
+            <p>Left-click to pet for floating hearts and purrs, drag to place it anywhere, or drop a <strong>Fish Treat</strong> and watch it sprint over happily.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">📐</div>
+            <h3>Window Perching &amp; 5 Sizes</h3>
+            <p>Choose from <strong>Tiny (45%)</strong> up to <strong>Large (130%)</strong>, or enable <strong>Perch on Active Window</strong> so it hops onto your open app titlebars.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">👻</div>
+            <h3>Ghost Mode &amp; Break Nudges</h3>
+            <p>Enable <strong>Click-Through Ghost Mode</strong> when gaming or drawing, plus an optional <strong>30-minute Break Reminder</strong> stretch nudge.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">⚡</div>
+            <h3>Single Portable .EXE</h3>
+            <p>All 52 pixel-art frames are built into one ~1.1 MB <code>DesktopCat.exe</code>. Enable <strong>Run on Windows Startup</strong> with one click—all preferences are saved automatically.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITIONS / DOWNLOAD SECTION -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>Choose Your Windows Edition</h2>
+          <p>Both editions are 100% portable single <code>.exe</code> files—just download and double-click.</p>
+        </div>
+
+        <div class="editions-grid">
+          <article class="edition-card">
+            <div class="ed-top">
+              <img src="assets/frames/sit/0.png" alt="Desktop Pet" class="ed-cat" />
+              <div>
+                <span class="ed-tag">Classic</span>
+                <h3>Desktop Pet</h3>
+              </div>
+            </div>
+            <p class="ed-desc">Lightweight classic companion with core walking, jumping, sleeping on taskbar, yarn play, and mouse chasing.</p>
+            <ul class="ed-list">
+              <li>✓ All 52 pixel-art animation frames</li>
+              <li>✓ Transparent always-on-top overlay</li>
+              <li>✓ Walk, run, jump, play &amp; taskbar sleep</li>
+              <li>✓ Click to pet &amp; drag anywhere</li>
+            </ul>
+            <a href="https://drive.google.com/uc?id=1l00dmCNhGsIaKkWfpTGKB8QCQFk-OUrh" target="_blank" rel="noopener" class="btn btn-dark btn-lg ed-btn">
+              Download Desktop Pet
+            </a>
+          </article>
+
+          <article class="edition-card featured">
+            <div class="ed-ribbon">Most Popular</div>
+            <div class="ed-top">
+              <img src="assets/frames/play/4.png" alt="Desktop Cat v2" class="ed-cat" />
+              <div>
+                <span class="ed-tag pro">v2 Pro</span>
+                <h3>Desktop Cat v2</h3>
+              </div>
+            </div>
+            <p class="ed-desc">The full upgraded experience with smart modes, treats, window perching, saved preferences, and startup toggle.</p>
+            <ul class="ed-list">
+              <li>✓ Everything in Classic Desktop Pet</li>
+              <li>✓ 5 Sizes (Tiny 45% → Large 130%) + Ghost Mode</li>
+              <li>✓ Mouse Track, Auto Mode &amp; Deep Sleep lock</li>
+              <li>✓ Feed Fish Treats 🐟, Speech Bubbles &amp; Happiness</li>
+              <li>✓ Perch on Active Window &amp; 30-Min Break Reminder</li>
+              <li>✓ Run on Windows Startup + Auto-Saved Settings</li>
+            </ul>
+            <a href="https://drive.google.com/uc?id=1ULVJzWXfTpw5ceH7xp-FipG1WfYkzWjp" target="_blank" rel="noopener" class="btn btn-primary btn-lg ed-btn">
+              Download Desktop Cat v2
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO USE SECTION -->
+    <section class="section" id="how-to-use">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple to Use in 3 Steps</h2>
+          <p>No installer, no setup wizard, no extra files needed.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Download</h3>
+            <p>Download <strong>Desktop Cat v2</strong> or <strong>Desktop Pet</strong>. Keep the single <code>.exe</code> anywhere on your PC—Desktop, Documents, or a USB drive.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Double-Click to Launch</h3>
+            <p>Your cat appears immediately in <strong>Small</strong> size with <strong>Mouse Track ON</strong>, ready to follow your cursor.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Interact &amp; Customize</h3>
+            <p><strong>Left-click</strong> to pet, <strong>Drag</strong> to move, and <strong>Right-click</strong> the cat (or tray icon) for all modes, sizes, treats, sleep, and startup.</p>
+          </div>
+        </div>
+
+        <div class="controls-table-wrap">
+          <h3>Quick Controls &amp; Right-Click Menu</h3>
+          <table class="controls-table">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>What It Does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Left-Click Cat</strong></td>
+                <td>Pet the cat (happy hearts, purrs, playful hops) or wake it from sleep</td>
+              </tr>
+              <tr>
+                <td><strong>Left-Click &amp; Drag</strong></td>
+                <td>Pick the cat up and place it anywhere on your screen</td>
+              </tr>
+              <tr>
+                <td><strong>Right-Click Cat / Tray Icon</strong></td>
+                <td>Open full menu: Mouse Track, Auto Mode, Feed Treat, Sleep, Sizes, Perch, Break Reminder, Ghost Mode, Windows Startup, Exit</td>
+              </tr>
+              <tr>
+                <td><strong>Double-Click Tray Icon</strong></td>
+                <td>Quickly toggle Mouse Track ON / OFF</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATIONS GALLERY -->
+    <section class="section section-alt" id="animations">
+      <div class="container">
+        <div class="section-head">
+          <h2>52 Hand-Crafted Pixel-Art Animation Frames</h2>
+          <p>Every movement smoothly transitions between 8 distinct animation states.</p>
+        </div>
+        <div class="anim-grid" id="animGallery"></div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know before adopting your desktop cat.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Will it interrupt my typing, gaming, or work?</summary>
+            <p>No! All transparent pixels around the cat pass clicks straight through to your apps, clicking the cat never steals keyboard focus, and you can turn on <strong>Click-Through Ghost Mode</strong> anytime.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to install anything or keep extra folders?</summary>
+            <p>No. All 52 sprite frames are embedded inside the single portable <code>.exe</code> file (~1.1 MB). Just double-click and enjoy.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between Desktop Pet and Desktop Cat v2?</summary>
+            <p><strong>Desktop Cat v2</strong> adds 5 size presets (including Tiny &amp; Small), Mouse Track vs. Auto Mode switching, Deep Sleep lock, Feed Fish Treats 🐟, Perch on Active Window, 30-Min Break Reminder, Windows Startup toggle, and automatic settings saving.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much memory / CPU does it use?</summary>
+            <p>Less than 1% CPU and around ~34 MB of RAM—completely unnoticeable even on laptops.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section">
+      <div class="container cta-box">
+        <img src="assets/frames/play/4.png" alt="Playful Cat" class="cta-cat" />
+        <div>
+          <h2>Ready to adopt your Desktop Cat?</h2>
+          <p>Windows 10 / 11 • Single Portable <code>.exe</code> • ~1.1 MB • Zero Setup</p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://drive.google.com/uc?id=1ULVJzWXfTpw5ceH7xp-FipG1WfYkzWjp" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            Download Cat v2
+          </a>
+          <a href="https://drive.google.com/uc?id=1l00dmCNhGsIaKkWfpTGKB8QCQFk-OUrh" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+            Download Desktop Pet
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>🐾 Desktop Cat for Windows</span>
+      <span>Built with ❤️ for cat lovers &amp; cozy desktops</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
