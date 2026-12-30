@@ -541,4 +541,122 @@
 
   updateUI();
   requestAnimationFrame(loop);
+
+  // Mobile Phone Interactive Preview
+  const pCanvas = document.getElementById("phoneCanvas");
+  if (pCanvas) {
+    const pCtx = pCanvas.getContext("2d");
+    const pBtnClimb = document.getElementById("pBtnClimb");
+    const pBtnRoam = document.getElementById("pBtnRoam");
+    const pBtnSleep = document.getElementById("pBtnSleep");
+
+    const pCat = {
+      x: 24,
+      y: 300,
+      facing: 1,
+      mode: "climb", // climb, roam, sleep
+      climbSide: -1,
+      climbDir: -1,
+      animTimer: 0,
+      animFrame: 0,
+      tx: 130,
+      ty: 420,
+      reaction: "",
+      reactionTimer: 0
+    };
+
+    function setPhoneMode(m) {
+      pCat.mode = m;
+      pBtnClimb.classList.toggle("active", m === "climb");
+      pBtnRoam.classList.toggle("active", m === "roam");
+      pBtnSleep.classList.toggle("active", m === "sleep");
+      if (m === "climb") {
+        pCat.climbSide = pCat.x < 130 ? -1 : 1;
+        pCat.x = pCat.climbSide < 0 ? 22 : 238;
+      } else if (m === "sleep") {
+        pCat.x = 130;
+        pCat.y = 432;
+      } else {
+        pCat.tx = 55 + Math.random() * 150;
+        pCat.ty = 425;
+      }
+    }
+
+    pBtnClimb.addEventListener("click", () => setPhoneMode("climb"));
+    pBtnRoam.addEventListener("click", () => setPhoneMode("roam"));
+    pBtnSleep.addEventListener("click", () => setPhoneMode("sleep"));
+
+    pCanvas.addEventListener("click", () => {
+      pCat.reaction = "♥";
+      pCat.reactionTimer = 1.1;
+      if (pCat.mode === "sleep") setPhoneMode("roam");
+    });
+
+    let pLast = performance.now();
+    function pLoop(ts) {
+      const dt = Math.min(0.05, (ts - pLast) / 1000);
+      pLast = ts;
+      pCat.animTimer += dt;
+      if (pCat.reactionTimer > 0) pCat.reactionTimer -= dt;
+
+      if (pCat.mode === "climb") {
+        pCat.y += pCat.climbDir * 68 * dt;
+        pCat.x = pCat.climbSide < 0 ? 22 : 238;
+        pCat.facing = pCat.climbSide < 0 ? 1 : -1;
+        if (pCat.y < 140) { pCat.y = 140; pCat.climbDir = 1; }
+        if (pCat.y > 410) {
+          pCat.y = 410;
+          pCat.climbDir = -1;
+          pCat.climbSide *= -1;
+        }
+        if (pCat.animTimer >= 0.09) { pCat.animTimer = 0; pCat.animFrame++; }
+      } else if (pCat.mode === "roam") {
+        const dx = pCat.tx - pCat.x;
+        const dy = pCat.ty - pCat.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 10) {
+          pCat.tx = 50 + Math.random() * 160;
+          pCat.ty = Math.random() < 0.6 ? 430 : 220 + Math.random() * 180;
+        } else {
+          pCat.facing = dx >= 0 ? 1 : -1;
+          pCat.x += (dx / dist) * 75 * dt;
+          pCat.y += (dy / dist) * 75 * dt;
+        }
+        if (pCat.animTimer >= 0.11) { pCat.animTimer = 0; pCat.animFrame++; }
+      } else {
+        if (pCat.animTimer >= 0.28) { pCat.animTimer = 0; pCat.animFrame++; }
+      }
+
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      const key = pCat.mode === "climb" ? "run" : (pCat.mode === "sleep" ? "sleep" : "walk");
+      const maxF = pCat.mode === "roam" ? 5 : animDefs[key].count;
+      const img = sprites[key][pCat.animFrame % maxF];
+      if (img && img.complete && img.naturalWidth > 0) {
+        const sc = 0.55;
+        const w = img.naturalWidth * sc;
+        const h = img.naturalHeight * sc;
+        pCtx.save();
+        pCtx.imageSmoothingEnabled = false;
+        pCtx.translate(pCat.x, pCat.y);
+        if (pCat.mode === "climb") {
+          pCtx.rotate(pCat.climbSide < 0 ? -Math.PI / 2 : Math.PI / 2);
+        } else {
+          pCtx.scale(pCat.facing, 1);
+        }
+        pCtx.drawImage(img, -w / 2, -h / 2, w, h);
+        pCtx.restore();
+      }
+
+      if (pCat.reactionTimer > 0) {
+        pCtx.save();
+        pCtx.font = "bold 16px Segoe UI Symbol, sans-serif";
+        pCtx.textAlign = "center";
+        pCtx.fillStyle = "#ff5a78";
+        pCtx.fillText(pCat.reaction, pCat.x, pCat.y - 34);
+        pCtx.restore();
+      }
+      requestAnimationFrame(pLoop);
+    }
+    requestAnimationFrame(pLoop);
+  }
 })();
