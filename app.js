@@ -23,28 +23,30 @@
     }
   });
 
-  // Populate Animation Gallery
+  // Populate Animation Gallery (only if present on page)
   const gallery = document.getElementById("animGallery");
-  const galleryImgs = [];
-  Object.keys(animDefs).forEach((name) => {
-    const def = animDefs[name];
-    const card = document.createElement("div");
-    card.className = "anim-card";
-    card.innerHTML = `
-      <div class="anim-stage"><img src="assets/frames/${name}/0.png" alt="${def.label}" /></div>
-      <h4>${def.label}</h4>
-      <span>${def.desc} (${def.count} frames)</span>
-    `;
-    gallery.appendChild(card);
-    galleryImgs.push({ name, img: card.querySelector("img"), idx: 0 });
-  });
-
-  setInterval(() => {
-    galleryImgs.forEach((item) => {
-      item.idx = (item.idx + 1) % animDefs[item.name].count;
-      item.img.src = `assets/frames/${item.name}/${item.idx}.png`;
+  if (gallery) {
+    const galleryImgs = [];
+    Object.keys(animDefs).forEach((name) => {
+      const def = animDefs[name];
+      const card = document.createElement("div");
+      card.className = "anim-card";
+      card.innerHTML = `
+        <div class="anim-stage"><img src="assets/frames/${name}/0.png" alt="${def.label}" /></div>
+        <h4>${def.label}</h4>
+        <span>${def.desc} (${def.count} frames)</span>
+      `;
+      gallery.appendChild(card);
+      galleryImgs.push({ name, img: card.querySelector("img"), idx: 0 });
     });
-  }, 190);
+
+    setInterval(() => {
+      galleryImgs.forEach((item) => {
+        item.idx = (item.idx + 1) % animDefs[item.name].count;
+        item.img.src = `assets/frames/${item.name}/${item.idx}.png`;
+      });
+    }, 190);
+  }
 
   // Interactive Demo Canvas
   const canvas = document.getElementById("catCanvas");
